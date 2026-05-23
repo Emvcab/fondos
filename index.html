@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elegí tu fondo – Mis 15</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#08060f;font-family:'Montserrat',sans-serif;color:#f0eeff;cursor:none;overflow-x:hidden}
+#cur{position:fixed;width:10px;height:10px;border-radius:50%;background:#f5c842;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen}
+#cur-ring{position:fixed;width:30px;height:30px;border-radius:50%;border:1px solid #ff2d78;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s}
+
+.page-header{text-align:center;padding:60px 24px 40px}
+.page-header h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,6vw,52px);letter-spacing:.2em;background:linear-gradient(135deg,#f5c842,#ff2d78,#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.page-header p{font-size:11px;letter-spacing:.4em;color:#8877bb;text-transform:uppercase;margin-top:8px}
+
+.fondos-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:960px;margin:0 auto;padding:0 24px 80px}
+.fondo-card{position:relative;border-radius:4px;overflow:hidden;cursor:none;border:2px solid rgba(255,255,255,.05);transition:border-color .3s,transform .3s}
+.fondo-card:hover{border-color:#f5c842;transform:translateY(-5px)}
+.fondo-preview{height:440px;position:relative;overflow:hidden}
+.fondo-label{position:absolute;bottom:0;left:0;right:0;padding:18px 20px;background:linear-gradient(transparent,rgba(8,6,15,.96));z-index:20}
+.fondo-num{font-size:9px;letter-spacing:.5em;color:#f5c842;text-transform:uppercase;margin-bottom:3px}
+.fondo-name{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.1em;color:#fff}
+.fondo-desc{font-size:10px;color:#8877bb;letter-spacing:.12em;margin-top:2px}
+.btn-elegir{display:block;width:100%;padding:14px;background:linear-gradient(135deg,#ff2d78,#c44fff);color:#fff;border:none;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:500;letter-spacing:.4em;text-transform:uppercase;cursor:none;transition:opacity .3s}
+.btn-elegir:hover{opacity:.85}
+
+/* titulo generico en preview */
+.ft{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.ft .n{font-family:'Bebas Neue',sans-serif;font-size:90px;line-height:.85}
+.ft .line{width:120px;height:1px;margin:10px auto}
+.ft .name{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px}
+
+/* ── F1 GALAXIA ROSA ── */
+#f1{background:#08040f}
+.f1 .n{background:linear-gradient(180deg,#fff 0%,#ffb3d1 40%,rgba(255,150,200,.3)100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 30px rgba(255,100,180,.4))}
+.f1 .line{background:linear-gradient(90deg,transparent,#ffb3d1,transparent)}
+.f1 .name{color:rgba(255,220,240,.9)}
+.aurora{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 20% 30%,rgba(255,80,160,.2),transparent 50%),radial-gradient(ellipse at 80%70%,rgba(120,80,255,.2),transparent 50%);animation:auroraPulse 6s ease-in-out infinite alternate}
+@keyframes auroraPulse{from{opacity:.6}to{opacity:1}}
+
+/* ── F2 NOIR DORADO ── */
+#f2{background:#0a0800}
+.f2 .n{background:linear-gradient(180deg,#fff5cc 0%,#f5c842 35%,rgba(200,140,20,.3)100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 30px rgba(240,192,64,.4))}
+.f2 .line{background:linear-gradient(90deg,transparent,#f5c842,transparent)}
+.f2 .name{color:rgba(245,200,70,.9)}
+.f2-spotl,.f2-spotr{position:absolute;z-index:1;width:200px;height:400px;border-radius:50%;filter:blur(60px);opacity:.15;animation:spotPulse 4s ease-in-out infinite alternate}
+.f2-spotl{top:-50px;left:-50px;background:#f5c842}
+.f2-spotr{top:-50px;right:-50px;background:#f5c842;animation-delay:-2s}
+@keyframes spotPulse{from{opacity:.1}to{opacity:.25}}
+.f2-border{position:absolute;inset:10px;border:1px solid rgba(245,200,70,.15);z-index:9;pointer-events:none}
+.f2c{position:absolute;width:22px;height:22px;z-index:10}
+.f2c.tl{top:10px;left:10px;border-top:1px solid #f5c842;border-left:1px solid #f5c842}
+.f2c.tr{top:10px;right:10px;border-top:1px solid #f5c842;border-right:1px solid #f5c842}
+.f2c.bl{bottom:10px;left:10px;border-bottom:1px solid #f5c842;border-left:1px solid #f5c842}
+.f2c.br{bottom:10px;right:10px;border-bottom:1px solid #f5c842;border-right:1px solid #f5c842}
+
+/* ── F3 NEON CYBERPUNK ── */
+#f3{background:#050010}
+.f3 .n{color:transparent;-webkit-text-stroke:2px #00e5ff;filter:drop-shadow(0 0 20px #00e5ff) drop-shadow(0 0 60px rgba(0,229,255,.4))}
+.f3 .line{background:linear-gradient(90deg,transparent,#00e5ff,#c44fff,transparent);box-shadow:0 0 8px #00e5ff}
+.f3 .name{color:#00e5ff;text-shadow:0 0 20px rgba(0,229,255,.8)}
+.grid-bg{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(0,229,255,.08)1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.08)1px,transparent 1px);background-size:40px 40px;transform:perspective(400px) rotateX(30deg) scaleY(2);transform-origin:50% 100%;animation:gridMove 8s linear infinite}
+@keyframes gridMove{from{background-position:0 0}to{background-position:0 -40px}}
+.neon-g1{position:absolute;bottom:-100px;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(0,229,255,.15),transparent 70%);z-index:1}
+.scan-line{position:absolute;width:100%;height:2px;background:rgba(0,229,255,.3);z-index:8;animation:scanMove 4s linear infinite;box-shadow:0 0 10px rgba(0,229,255,.5)}
+@keyframes scanMove{from{top:-2px}to{top:100%}}
+
+/* ── F4 FLORES Y MARIPOSAS ── */
+#f4{background:#0d0318}
+.f4 .n{background:linear-gradient(180deg,#ffccee 0%,#ee44aa 40%,rgba(200,40,120,.3)100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 30px rgba(220,60,160,.5))}
+.f4 .line{background:linear-gradient(90deg,transparent,#ee44aa,#c44fff,transparent)}
+.f4 .name{color:rgba(255,180,230,.9)}
+.petal-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 30%30%,rgba(220,60,160,.15),transparent 50%),radial-gradient(ellipse at 70%70%,rgba(160,40,200,.12),transparent 50%)}
+.rose-g{position:absolute;border-radius:50%;filter:blur(70px);animation:roseA ease-in-out infinite alternate}
+@keyframes roseA{from{opacity:.3;transform:scale(1)}to{opacity:.5;transform:scale(1.2)}}
+.bwing{display:inline-block;width:8px;height:12px;border-radius:50% 50% 0 50%;opacity:.75;animation:wingFlap .3s ease-in-out infinite alternate}
+@keyframes wingFlap{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+
+/* ── F5 PLATA & ESTRELLAS ── */
+#f5{background:#080810}
+.f5 .n{background:linear-gradient(180deg,#fff 0%,#e0e8ff 20%,#c0c8e0 50%,rgba(160,170,200,.3)100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 30px rgba(200,210,255,.5))}
+.f5 .line{background:linear-gradient(90deg,transparent,#c0c8e0,#e8ecff,#c0c8e0,transparent)}
+.f5 .name{color:rgba(220,225,255,.9);text-shadow:0 0 20px rgba(200,210,255,.4)}
+.silver-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 40%30%,rgba(160,180,255,.08),transparent 50%),radial-gradient(ellipse at 60%70%,rgba(180,160,255,.06),transparent 50%)}
+.silver-shimmer{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.03)50%,transparent 60%);animation:shimmerMove 4s ease-in-out infinite}
+@keyframes shimmerMove{0%,100%{transform:translateX(-100%)}50%{transform:translateX(100%)}}
+
+/* ── F6 SUNSET TROPICANA ── */
+#f6{background:#0a0508}
+.f6 .n{background:linear-gradient(180deg,#ffee88 0%,#ff8844 40%,rgba(255,60,80,.3)100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 30px rgba(255,140,60,.4))}
+.f6 .line{background:linear-gradient(90deg,transparent,#ff8844,#ff2d78,transparent)}
+.f6 .name{color:rgba(255,220,150,.9)}
+.sunset-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 50%80%,rgba(255,100,40,.2),transparent 60%),radial-gradient(ellipse at 50%100%,rgba(255,40,80,.15),transparent 50%),radial-gradient(ellipse at 30%50%,rgba(255,180,40,.08),transparent 40%)}
+.sun{position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,60,.3),rgba(255,100,40,.1),transparent 70%);z-index:1;animation:sunPulse 4s ease-in-out infinite alternate}
+@keyframes sunPulse{from{transform:translateX(-50%) scale(1);opacity:.6}to{transform:translateX(-50%) scale(1.15);opacity:.9}}
+.horizon-line{position:absolute;bottom:60px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,150,60,.4),rgba(255,80,40,.6),rgba(255,150,60,.4),transparent);z-index:2}
+
+/* ── F7 DEEP OCEAN ── */
+#f7{background:#020814}
+.f7 .n{color:transparent;-webkit-text-stroke:1.5px rgba(0,180,255,.9);filter:drop-shadow(0 0 25px rgba(0,180,255,.6)) drop-shadow(0 0 50px rgba(0,100,255,.3))}
+.f7 .line{background:linear-gradient(90deg,transparent,rgba(0,180,255,.8),rgba(80,220,255,.9),rgba(0,180,255,.8),transparent)}
+.f7 .name{color:rgba(80,220,255,.9);text-shadow:0 0 20px rgba(0,180,255,.6)}
+.ocean-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 50%100%,rgba(0,80,180,.3),transparent 60%),radial-gradient(ellipse at 20%50%,rgba(0,60,160,.2),transparent 50%)}
+.wave{position:absolute;left:-50%;width:200%;z-index:1;border-radius:50%;animation:waveMove ease-in-out infinite alternate}
+@keyframes waveMove{from{transform:translateY(0) scaleX(1)}to{transform:translateY(-15px) scaleX(1.05)}}
+.bubbles-oc{position:absolute;inset:0;z-index:2}
+
+/* ── F8 GARDEN PARTY ── */
+#f8{background:#060e04}
+.f8 .n{background:linear-gradient(180deg,#ccffcc 0%,#44cc44 30%,#22aa22 60%,rgba(20,100,20,.3)100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 25px rgba(80,200,80,.4))}
+.f8 .line{background:linear-gradient(90deg,transparent,#44cc44,#aaffaa,#44cc44,transparent)}
+.f8 .name{color:rgba(180,255,180,.9)}
+.garden-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 30%20%,rgba(60,160,40,.15),transparent 50%),radial-gradient(ellipse at 70%80%,rgba(40,120,20,.12),transparent 50%)}
+.firefly{position:absolute;width:4px;height:4px;border-radius:50%;background:#ccff88;animation:fireflyAnim ease-in-out infinite}
+@keyframes fireflyAnim{0%,100%{opacity:0;transform:translate(0,0)}25%{opacity:1}50%{opacity:.3;transform:translate(var(--tx),var(--ty))}75%{opacity:.8}}
+
+/* ── F9 VINTAGE GLAMOUR ── */
+#f9{background:#0c0806}
+.f9 .n{background:linear-gradient(180deg,#ffe8cc 0%,#d4a060 35%,rgba(160,100,40,.3)100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 25px rgba(200,140,60,.4))}
+.f9 .line{background:linear-gradient(90deg,transparent,#d4a060,#ffe8cc,#d4a060,transparent)}
+.f9 .name{color:rgba(255,220,170,.9)}
+.vintage-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 50%50%,rgba(180,120,40,.08),transparent 60%)}
+.vignette{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50%50%,transparent 40%,rgba(12,8,6,.7)100%)}
+.film-grain{position:absolute;inset:0;z-index:2;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px}
+.confetti-v{position:absolute;inset:0;z-index:2}
+
+/* ── F10 COTTON CANDY ── */
+#f10{background:#0c0618}
+.f10 .n{background:linear-gradient(180deg,#ffccff 0%,#ff88ff 30%,#cc44ff 60%,rgba(180,40,220,.3)100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 30px rgba(220,80,255,.5))}
+.f10 .line{background:linear-gradient(90deg,transparent,#ff88ff,#cc44ff,#ff88ff,transparent)}
+.f10 .name{color:rgba(255,200,255,.9)}
+.candy-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 30%30%,rgba(255,100,255,.12),transparent 50%),radial-gradient(ellipse at 70%70%,rgba(180,60,255,.1),transparent 50%)}
+.bubble{position:absolute;border-radius:50%;border:1px solid;animation:bubbleRise linear infinite}
+@keyframes bubbleRise{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:.6}80%{opacity:.3}100%{transform:translateY(-500px) scale(1.5);opacity:0}}
+
+/* modal */
+#modal{display:none;position:fixed;inset:0;background:rgba(8,6,15,.92);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+.modal-box{background:#0e0b1e;border:1px solid #f5c842;padding:40px 32px;max-width:360px;width:90%;text-align:center;position:relative}
+.modal-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#ff2d78,#f5c842,#00e5ff)}
+.modal-icon{font-size:44px;margin-bottom:12px}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.15em;background:linear-gradient(135deg,#f5c842,#ff2d78);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.modal-sub{font-size:11px;color:#8877bb;letter-spacing:.15em;margin-bottom:20px}
+.modal-close{background:linear-gradient(135deg,#ff2d78,#c44fff);color:#fff;border:none;padding:13px 28px;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.35em;text-transform:uppercase;cursor:none;width:100%}
+
+@media(max-width:620px){
+  .fondos-grid{grid-template-columns:1fr}
+  .fondo-preview{height:360px}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<div class="page-header">
+  <h1>Elegí tu fondo</h1>
+  <p>10 estilos · elegí el que más te gusta</p>
+</div>
+
+<div class="fondos-grid">
+
+<!-- F1 -->
+<div class="fondo-card">
+  <div class="fondo-preview" id="f1">
+    <canvas id="cv1" style="position:absolute;inset:0;z-index:2"></canvas>
+    <div class="aurora"></div>
+    <div class="ft f1"><div class="n">15</div><div class="line"></div><div class="name">Valentina</div></div>
+  </div>
+  <div class="fondo-label"><div class="fondo-num">Opción 01</div><div class="fondo-name">Galaxia Rosa</div><div class="fondo-desc">Estrellas · Nebulosas · Estrellas fugaces</div></div>
+  <button class="btn-elegir" onclick="elegir(1,'🌸','Galaxia Rosa')">✦ Elegir este fondo</button>
+</div>
+
+<!-- F2 -->
+<div class="fondo-card">
+  <div class="fondo-preview" id="f2">
+    <canvas id="cv2" style="position:absolute;inset:0;z-index:3"></canvas>
+    <div class="f2-spotl"></div><div class="f2-spotr"></div>
+    <div class="f2-border"></div>
+    <div class="f2c tl"></div><div class="f2c tr"></div><div class="f2c bl"></div><div class="f2c br"></div>
+    <div class="ft f2"><div class="n">15</div><div class="line"></div><div class="name">Valentina</div></div>
+  </div>
+  <div class="fondo-label"><div class="fondo-num">Opción 02</div><div class="fondo-name">Noir Dorado</div><div class="fondo-desc">Elegancia · Partículas doradas · Glamour</div></div>
+  <button class="btn-elegir" onclick="elegir(2,'✨','Noir Dorado')">✦ Elegir este fondo</button>
+</div>
+
+<!-- F3 -->
+<div class="fondo-card">
+  <div class="fondo-preview" id="f3">
+    <div class="grid-bg"></div>
+    <div class="neon-g1"></div>
+    <canvas id="cv3" style="position:absolute;inset:0;z-index:3"></canvas>
+    <div class="scan-line"></div>
+    <div class="ft f3"><div class="n">15</div><div class="line"></div><div class="name">Valentina</div></div>
+  </div>
+  <div class="fondo-label"><div class="fondo-num">Opción 03</div><div class="fondo-name">Neon Cyberpunk</div><div class="fondo-desc">Grilla futurista · Cyan · Scanlines</div></div>
+  <button class="btn-elegir" onclick="elegir(3,'⚡','Neon Cyberpunk')">✦ Elegir este fondo</button>
+</div>
+
+<!-- F4 -->
+<div class="fondo-card">
+  <div class="fondo-preview" id="f4">
+    <div class="petal-bg"></div>
+    <div class="rose-g" style="width:280px;height:280px;background:rgba(220,60,160,.2);top:-50px;left:-50px;animation-duration:7s"></div>
+    <div class="rose-g" style="width:220px;height:220px;background:rgba(160,40,200,.15);bottom:-40px;right:-40px;animation-duration:9s;animation-delay:-3s"></div>
+    <canvas id="cv4" style="position:absolute;inset:0;z-index:2"></canvas>
+    <div id="bflies" style="position:absolute;inset:0;z-index:3"></div>
+    <div class="ft f4"><div class="n">15</div><div class="line"></div><div class="name">Valentina</div></div>
+  </div>
+  <div class="fondo-label"><div class="fondo-num">Opción 04</div><div class="fondo-name">Flores & Mariposas</div><div class="fondo-desc">Pétalos · Mariposas · Rosa & Púrpura</div></div>
+  <button class="btn-elegir" onclick="elegir(4,'🦋','Flores & Mariposas')">✦ Elegir este fondo</button>
+</div>
+
+<!-- F5 -->
+<div class="fondo-card">
+  <div class="fondo-preview" id="f5">
+    <div class="silver-bg"></div>
+    <div class="silver-shimmer"></div>
+    <canvas id="cv5" style="position:absolute;inset:0;z-index:2"></canvas>
+    <div class="ft f5"><div class="n">15</div><div class="line"></div><div class="name">Valentina</div></div>
+  </div>
+  <div class="fondo-label"><div class="fondo-num">Opción 05</div><div class="fondo-name">Plata & Estrellas</div><div class="fondo-desc">Letras plateadas · Estrellas plateadas · Elegancia</div></div>
+  <button class="btn-elegir" onclick="elegir(5,'⭐','Plata & Estrellas')">✦ Elegir este fondo</button>
+</div>
+
+<!-- F6 -->
+<div class="fondo-card">
+  <div class="fondo-preview" id="f6">
+    <div class="sunset-bg"></div>
+    <div class="sun"></div>
+    <div class="horizon-line"></div>
+    <canvas id="cv6" style="position:absolute;inset:0;z-index:2"></canvas>
+    <div class="ft f6"><div class="n">15</div><div class="line"></div><div class="name">Valentina</div></div>
+  </div>
+  <div class="fondo-label"><div class="fondo-num">Opción 06</div><div class="fondo-name">Sunset Tropicana</div><div class="fondo-desc">Naranja · Atardecer · Cálido & Vibrante</div></div>
+  <button class="btn-elegir" onclick="elegir(6,'🌅','Sunset Tropicana')">✦ Elegir este fondo</button>
+</div>
+
+<!-- F7 -->
+<div class="fondo-card">
+  <div class="fondo-preview" id="f7">
+    <div class="ocean-bg"></div>
+    <div class="wave" style="height:120px;background:rgba(0,60,180,.2);bottom:30px;animation-duration:5s"></div>
+    <div class="wave" style="height:80px;background:rgba(0,100,200,.15);bottom:10px;animation-duration:7s;animation-delay:-2s"></div>
+    <canvas id="cv7" style="position:absolute;inset:0;z-index:2"></canvas>
+    <div class="ft f7"><div class="n">15</div><div class="line"></div><div class="name">Valentina</div></div>
+  </div>
+  <div class="fondo-label"><div class="fondo-num">Opción 07</div><div class="fondo-name">Deep Ocean</div><div class="fondo-desc">Azul profundo · Olas · Misterioso</div></div>
+  <button class="btn-elegir" onclick="elegir(7,'🌊','Deep Ocean')">✦ Elegir este fondo</button>
+</div>
+
+<!-- F8 -->
+<div class="fondo-card">
+  <div class="fondo-preview" id="f8">
+    <div class="garden-bg"></div>
+    <canvas id="cv8" style="position:absolute;inset:0;z-index:2"></canvas>
+    <div id="ffwrap" style="position:absolute;inset:0;z-index:3"></div>
+    <div class="ft f8"><div class="n">15</div><div class="line"></div><div class="name">Valentina</div></div>
+  </div>
+  <div class="fondo-label"><div class="fondo-num">Opción 08</div><div class="fondo-name">Garden Party</div><div class="fondo-desc">Verde esmeralda · Luciérnagas · Naturaleza</div></div>
+  <button class="btn-elegir" onclick="elegir(8,'🌿','Garden Party')">✦ Elegir este fondo</button>
+</div>
+
+<!-- F9 -->
+<div class="fondo-card">
+  <div class="fondo-preview" id="f9">
+    <div class="vintage-bg"></div>
+    <div class="vignette"></div>
+    <div class="film-grain"></div>
+    <canvas id="cv9" style="position:absolute;inset:0;z-index:3"></canvas>
+    <div class="ft f9"><div class="n">15</div><div class="line"></div><div class="name">Valentina</div></div>
+  </div>
+  <div class="fondo-label"><div class="fondo-num">Opción 09</div><div class="fondo-name">Vintage Glamour</div><div class="fondo-desc">Bronce · Confetti · Estilo retro elegante</div></div>
+  <button class="btn-elegir" onclick="elegir(9,'🎞️','Vintage Glamour')">✦ Elegir este fondo</button>
+</div>
+
+<!-- F10 -->
+<div class="fondo-card">
+  <div class="fondo-preview" id="f10">
+    <div class="candy-bg"></div>
+    <canvas id="cv10" style="position:absolute;inset:0;z-index:2"></canvas>
+    <div id="bubwrap" style="position:absolute;inset:0;z-index:3;overflow:hidden"></div>
+    <div class="ft f10"><div class="n">15</div><div class="line"></div><div class="name">Valentina</div></div>
+  </div>
+  <div class="fondo-label"><div class="fondo-num">Opción 10</div><div class="fondo-name">Cotton Candy</div><div class="fondo-desc">Rosa chicle · Lila · Burbujas · Dulce y divertido</div></div>
+  <button class="btn-elegir" onclick="elegir(10,'🍬','Cotton Candy')">✦ Elegir este fondo</button>
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal">
+  <div class="modal-box">
+    <div class="modal-icon" id="mi">🪩</div>
+    <div class="modal-title">¡Perfecto!</div>
+    <div class="modal-sub" id="ms">Fondo seleccionado</div>
+    <button class="modal-close" onclick="document.getElementById('modal').style.display='none'">Seguir viendo</button>
+  </div>
+</div>
+
+<script>
+/* cursor */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
+
+/* helper canvas particles */
+function makeParticles(cvId, containerId, colors, count, opts={}){
+  const cv=document.getElementById(cvId);
+  if(!cv)return;
+  const el=document.getElementById(containerId);
+  cv.width=el.offsetWidth;cv.height=el.offsetHeight;
+  const cx=cv.getContext('2d');
+  const pts=[];
+  for(let i=0;i<count;i++) pts.push({
+    x:Math.random()*cv.width, y:Math.random()*cv.height,
+    r:Math.random()*(opts.maxR||1.8)+(opts.minR||.3),
+    spd:Math.random()*(opts.maxSpd||.5)+(opts.minSpd||.1),
+    drift:(Math.random()-.5)*(opts.drift||.4),
+    col:colors[Math.floor(Math.random()*colors.length)],
+    alpha:Math.random()*.7+.15,
+    pulse:Math.random()*Math.PI*2,
+    twinkle:Math.random()*.04+.01,
+    cross: opts.cross||false
+  });
+  (function loop(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    pts.forEach(p=>{
+      p.pulse+=p.twinkle;p.y-=p.spd;p.x+=p.drift;
+      if(p.y<-5){p.y=cv.height+5;p.x=Math.random()*cv.width;}
+      const a=p.alpha*(0.5+0.5*Math.sin(p.pulse));
+      cx.save();cx.globalAlpha=a;cx.fillStyle=p.col;
+      cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fill();
+      if(p.cross&&p.r>1){cx.strokeStyle=p.col;cx.lineWidth=.5;cx.globalAlpha=a*.5;cx.beginPath();cx.moveTo(p.x-p.r*2.5,p.y);cx.lineTo(p.x+p.r*2.5,p.y);cx.moveTo(p.x,p.y-p.r*2.5);cx.lineTo(p.x,p.y+p.r*2.5);cx.stroke();}
+      cx.restore();
+    });
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* F1: galaxia rosa — estrellas + fugaces */
+(()=>{
+  const cv=document.getElementById('cv1'),el=document.getElementById('f1');
+  cv.width=el.offsetWidth;cv.height=el.offsetHeight;
+  const cx=cv.getContext('2d');
+  const stars=[];
+  for(let i=0;i<220;i++) stars.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.2,alpha:Math.random(),pulse:Math.random()*Math.PI*2,speed:Math.random()*.02+.004,col:['#fff','#ffccee','#ccaaff','#ffdde0'][Math.floor(Math.random()*4)]});
+  const shoots=[];
+  function mkS(){return{x:Math.random()*cv.width,y:Math.random()*cv.height*.3,len:Math.random()*90+40,speed:Math.random()*7+4,alpha:1,angle:-Math.PI/5}}
+  for(let i=0;i<3;i++)shoots.push(mkS());
+  (function loop(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    stars.forEach(s=>{s.pulse+=s.speed;const a=.3+.7*Math.abs(Math.sin(s.pulse));cx.save();cx.globalAlpha=a;cx.fillStyle=s.col;cx.beginPath();cx.arc(s.x,s.y,s.r,0,Math.PI*2);cx.fill();cx.restore();});
+    shoots.forEach((s,i)=>{cx.save();cx.globalAlpha=s.alpha*.8;cx.strokeStyle='rgba(255,200,230,.8)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x+Math.cos(s.angle)*s.len,s.y+Math.sin(s.angle)*s.len);cx.stroke();cx.restore();s.x+=s.speed*Math.cos(s.angle);s.y+=s.speed*Math.sin(s.angle);s.alpha-=.012;if(s.alpha<=0)shoots[i]=mkS();});
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* F2: noir dorado */
+makeParticles('cv2','f2',['#f5c842','#fff5cc','#ffd700','#fffacd'],90,{cross:true,maxR:1.6,minR:.3,maxSpd:.35,drift:.3});
+
+/* F3: neon — líneas */
+(()=>{
+  const container=document.getElementById('f3');
+  const nl=document.createElement('div');nl.style.cssText='position:absolute;inset:0;z-index:4;overflow:hidden';container.appendChild(nl);
+  function addLine(){const l=document.createElement('div');l.style.cssText=`position:absolute;height:1px;width:${60+Math.random()*180}px;left:${Math.random()*100}%;top:0;background:linear-gradient(90deg,transparent,rgba(0,229,255,.7),transparent);animation:nlineMove ${3+Math.random()*4}s linear ${Math.random()*3}s infinite;opacity:0`;nl.appendChild(l);setTimeout(()=>l.remove(),9000);}
+  const style=document.createElement('style');style.textContent='@keyframes nlineMove{from{transform:translateY(-10px);opacity:0}20%{opacity:1}80%{opacity:1}to{transform:translateY(500px);opacity:0}}';document.head.appendChild(style);
+  for(let i=0;i<8;i++)addLine();setInterval(addLine,500);
+  makeParticles('cv3','f3',['#00e5ff','#80f0ff','#c44fff','#ffffff'],50,{maxR:1.2,minR:.2,maxSpd:.3,drift:.2});
+})();
+
+/* F4: flores y mariposas */
+(()=>{
+  makeParticles('cv4','f4',['#ff66bb','#dd44aa','#cc44ff','#ff99cc','#ee55bb'],60,{maxR:5,minR:2,maxSpd:.8,drift:.6});
+  const wrap=document.getElementById('bflies');
+  const bc=['#ff44aa','#cc44ff','#ff88cc','#aa44ff','#ff66bb'];
+  for(let i=0;i<12;i++){
+    const b=document.createElement('div');
+    const col=bc[Math.floor(Math.random()*bc.length)];
+    b.style.cssText=`position:absolute;left:${Math.random()*88}%;top:${Math.random()*78}%;display:flex;gap:2px;animation:flyAnim ${6+Math.random()*8}s linear ${Math.random()*5}s infinite;--r:${Math.random()*40-20}deg;--tx:${(Math.random()-.5)*200}px;--ty:${(Math.random()-.5)*150}px`;
+    const style=document.createElement('style');
+    style.textContent='@keyframes flyAnim{0%{transform:translate(0,0) rotate(var(--r));opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(var(--tx),var(--ty)) rotate(calc(var(--r)+20deg));opacity:0}}';
+    document.head.appendChild(style);
+    b.innerHTML=`<div style="display:inline-block;width:8px;height:12px;border-radius:50% 50% 0 50%;background:${col};opacity:.75;transform:scaleX(-1) rotate(20deg);animation:wingFlap .3s ease-in-out infinite alternate"></div><div style="width:3px"></div><div style="display:inline-block;width:8px;height:12px;border-radius:50% 50% 0 50%;background:${col};opacity:.75;transform:rotate(-20deg);animation:wingFlap .3s ease-in-out infinite alternate"></div>`;
+    wrap.appendChild(b);
+  }
+})();
+
+/* F5: PLATA & ESTRELLAS — el especial */
+(()=>{
+  const cv=document.getElementById('cv5'),el=document.getElementById('f5');
+  cv.width=el.offsetWidth;cv.height=el.offsetHeight;
+  const cx=cv.getContext('2d');
+  const silverCols=['#ffffff','#e0e8ff','#c8d0e8','#d8ddf0','#b0b8d0','#f0f4ff'];
+  // estrellas plateadas de distintos tamaños
+  const stars=[];
+  for(let i=0;i<250;i++){
+    const big=Math.random()<.08; // algunas grandes con brillo
+    stars.push({
+      x:Math.random()*cv.width, y:Math.random()*cv.height,
+      r:big?(Math.random()*2.5+1.5):(Math.random()*1+.2),
+      alpha:Math.random()*.8+.1,
+      pulse:Math.random()*Math.PI*2,
+      speed:Math.random()*.015+.003,
+      col:silverCols[Math.floor(Math.random()*silverCols.length)],
+      big, twinkle:big?.04:.02
+    });
+  }
+  // estrellas fugaces plateadas
+  const shoots=[];
+  function mkS(){return{x:Math.random()*cv.width*.8,y:Math.random()*cv.height*.4,len:Math.random()*100+50,speed:Math.random()*6+3,alpha:1,angle:-Math.PI/6}}
+  for(let i=0;i<2;i++)shoots.push(mkS());
+  // destellos tipo estrella de 4 puntas
+  function drawStar4(cx,x,y,r,a,col){
+    cx.save();cx.globalAlpha=a;cx.strokeStyle=col;cx.lineWidth=.8;
+    cx.beginPath();cx.moveTo(x-r*3,y);cx.lineTo(x+r*3,y);cx.moveTo(x,y-r*3);cx.lineTo(x,y+r*3);
+    cx.moveTo(x-r*2,y-r*2);cx.lineTo(x+r*2,y+r*2);cx.moveTo(x+r*2,y-r*2);cx.lineTo(x-r*2,y+r*2);
+    cx.stroke();
+    cx.fillStyle=col;cx.beginPath();cx.arc(x,y,r,0,Math.PI*2);cx.fill();
+    cx.restore();
+  }
+  (function loop(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    stars.forEach(s=>{
+      s.pulse+=s.twinkle;
+      const a=s.alpha*(0.4+0.6*Math.abs(Math.sin(s.pulse)));
+      if(s.big) drawStar4(cx,s.x,s.y,s.r,a,s.col);
+      else{cx.save();cx.globalAlpha=a;cx.fillStyle=s.col;cx.beginPath();cx.arc(s.x,s.y,s.r,0,Math.PI*2);cx.fill();cx.restore();}
+    });
+    shoots.forEach((s,i)=>{
+      cx.save();cx.globalAlpha=s.alpha*.9;
+      const grad=cx.createLinearGradient(s.x,s.y,s.x+Math.cos(s.angle)*s.len,s.y+Math.sin(s.angle)*s.len);
+      grad.addColorStop(0,'rgba(255,255,255,0)');grad.addColorStop(.3,'rgba(220,225,255,0.8)');grad.addColorStop(1,'rgba(180,190,230,0)');
+      cx.strokeStyle=grad;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x+Math.cos(s.angle)*s.len,s.y+Math.sin(s.angle)*s.len);cx.stroke();cx.restore();
+      s.x+=s.speed*Math.cos(s.angle);s.y+=s.speed*Math.sin(s.angle);s.alpha-=.01;
+      if(s.alpha<=0)shoots[i]=mkS();
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* F6: sunset — partículas cálidas */
+makeParticles('cv6','f6',['#ff8844','#ffcc44','#ff6644','#ffaa66','#ffdd88'],70,{cross:false,maxR:1.4,minR:.3,maxSpd:.4,drift:.3});
+
+/* F7: ocean — burbujas */
+(()=>{
+  const cv=document.getElementById('cv7'),el=document.getElementById('f7');
+  cv.width=el.offsetWidth;cv.height=el.offsetHeight;
+  const cx=cv.getContext('2d');
+  const bubs=[];
+  for(let i=0;i<60;i++) bubs.push({x:Math.random()*cv.width,y:cv.height+Math.random()*cv.height,r:Math.random()*4+1,spd:Math.random()*.6+.2,drift:(Math.random()-.5)*.3,alpha:Math.random()*.4+.1,pulse:Math.random()*Math.PI*2,col:['rgba(0,180,255,.6)','rgba(80,220,255,.5)','rgba(0,120,220,.4)'][Math.floor(Math.random()*3)]});
+  (function loop(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    bubs.forEach(b=>{b.pulse+=.02;b.y-=b.spd;b.x+=b.drift;if(b.y<-10){b.y=cv.height+10;b.x=Math.random()*cv.width;}const a=b.alpha*(0.5+0.5*Math.sin(b.pulse));cx.save();cx.globalAlpha=a;cx.strokeStyle=b.col;cx.lineWidth=1;cx.beginPath();cx.arc(b.x,b.y,b.r,0,Math.PI*2);cx.stroke();cx.restore();});
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* F8: garden — luciérnagas + partículas verdes */
+(()=>{
+  makeParticles('cv8','f8',['#88ff88','#44dd44','#aaffaa','#66cc44','#ccff88'],80,{maxR:1.4,minR:.2,maxSpd:.35,drift:.3});
+  const wrap=document.getElementById('ffwrap');
+  for(let i=0;i<20;i++){
+    const ff=document.createElement('div');
+    ff.style.cssText=`position:absolute;width:4px;height:4px;border-radius:50%;background:#ccff88;left:${Math.random()*95}%;top:${Math.random()*90}%;box-shadow:0 0 6px #88ff44;animation:fireflyAnim ${4+Math.random()*6}s ease-in-out ${Math.random()*4}s infinite;--tx:${(Math.random()-.5)*80}px;--ty:${(Math.random()-.5)*60}px`;
+    wrap.appendChild(ff);
+  }
+  const s=document.createElement('style');s.textContent='@keyframes fireflyAnim{0%,100%{opacity:0;transform:translate(0,0)}25%{opacity:1}50%{opacity:.3;transform:translate(var(--tx),var(--ty))}75%{opacity:.8}}';document.head.appendChild(s);
+})();
+
+/* F9: vintage — confetti bronce */
+(()=>{
+  makeParticles('cv9','f9',['#d4a060','#ffe8cc','#c08040','#ffd090','#b87830'],70,{cross:true,maxR:1.5,minR:.3,maxSpd:.3,drift:.25});
+})();
+
+/* F10: cotton candy — burbujas de colores */
+(()=>{
+  makeParticles('cv10','f10',['#ff88ff','#cc44ff','#ff66cc','#ff99ff','#ee44dd'],80,{maxR:1.6,minR:.3,maxSpd:.4,drift:.35,cross:false});
+  const wrap=document.getElementById('bubwrap');
+  const candyCols=['rgba(255,100,255,.3)','rgba(200,60,255,.25)','rgba(255,80,200,.2)','rgba(180,40,255,.2)'];
+  for(let i=0;i<18;i++){
+    const b=document.createElement('div');
+    const s=Math.random()*20+6;
+    b.style.cssText=`position:absolute;width:${s}px;height:${s}px;border-radius:50%;border:1px solid ${candyCols[Math.floor(Math.random()*candyCols.length)]};left:${Math.random()*95}%;bottom:-${s}px;animation:bubbleRise ${5+Math.random()*8}s linear ${Math.random()*5}s infinite`;
+    wrap.appendChild(b);
+  }
+  const s=document.createElement('style');s.textContent='@keyframes bubbleRise{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:.6}80%{opacity:.25}100%{transform:translateY(-500px) scale(1.4);opacity:0}}';document.head.appendChild(s);
+})();
+
+/* modal */
+function elegir(n,icon,name){
+  document.getElementById('mi').textContent=icon;
+  document.getElementById('ms').textContent=`Elegiste: ${name}`;
+  document.getElementById('modal').style.display='flex';
+}
+</script>
+</body>
+</html>
